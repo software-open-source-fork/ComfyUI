@@ -8,6 +8,10 @@ if ! command -v uv >/dev/null 2>&1; then
     exit 1
 fi
 
+if [ ! -f .venv/bin/python ]; then
+    uv venv .venv
+fi
+
 uv pip install --python .venv/bin/python -r requirements.txt
 
 echo "Start: http://127.0.0.1:8188"
